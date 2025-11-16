@@ -1,0 +1,35 @@
+{#{% extends 'base.html' %}#}
+
+{% block title %}Forgot Password{% endblock %}
+
+{% block content %}
+<form action="" method="post">
+    <fieldset class="form-group">
+        {{ form.hidden_tag()}}
+        <div class="mb-3">
+            {{ form.name.label(class = "form-control-label")}}
+            {{ form.name(class = "form-control")}}
+        </div>
+        <div class="mb-3">
+            {{ form.email.label(class = "form-control-label")}}
+            {{ form.email(class = "form-control")}}
+        </div>
+        <div class="mb-3">
+            {{ form.password.label(class = "form-control-label")}}
+            {{ form.password(class = "form-control")}}
+        </div>
+        <div class="mb-3">
+            {{ form.confirm_password.label(class = "form-control-label")}}
+            {{ form.confirm_password(class = "form-control")}}
+        </div>
+        <div class="mb-3">
+            {{ form.submit(class = "form-control")}}
+        </div>
+    </fieldset>
+    <div class="text-muted">
+        <small class = 'ml-2'>
+            Already have an account?<a href="{{ url_for('views.Sign_in')}}">Sign in</a>
+        </small>
+    </div>
+</form>
+{% endblock %}
